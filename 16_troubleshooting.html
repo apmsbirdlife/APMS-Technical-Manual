@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>17&nbsp; Conclusion – Automated Penguin Monitoring System (APMS)</title>
+<title>17&nbsp; Troubleshooting and Tips – Automated Penguin Monitoring System (APMS)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,6 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./17_conclusion.html" rel="next">
 <link href="./15_accuracy.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -89,7 +125,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12_commissioning.html">Deployment &amp; Operation</a></li><li class="breadcrumb-item"><a href="./16_conclusion.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conclusion</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12_commissioning.html">Deployment &amp; Operation</a></li><li class="breadcrumb-item"><a href="./16_troubleshooting.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Troubleshooting and Tips</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -251,8 +287,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./16_conclusion.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  <a href="./16_troubleshooting.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Troubleshooting and Tips</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17_conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
   </div>
 </li>
       </ul>
@@ -262,15 +304,21 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#remotely-logging-in-to-the-teltonika-router-admin-page" id="toc-remotely-logging-in-to-the-teltonika-router-admin-page" class="nav-link active" data-scroll-target="#remotely-logging-in-to-the-teltonika-router-admin-page"><span class="header-section-number">17.0.1</span> Remotely Logging in to the Teltonika Router Admin Page</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/apmsbirdlife/APMS-Technical-Manual/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12_commissioning.html">Deployment &amp; Operation</a></li><li class="breadcrumb-item"><a href="./16_conclusion.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conclusion</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12_commissioning.html">Deployment &amp; Operation</a></li><li class="breadcrumb-item"><a href="./16_troubleshooting.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Troubleshooting and Tips</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conclusion</span></h1>
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Troubleshooting and Tips</span></h1>
 </div>
 
 
@@ -287,9 +335,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The system was built as a platform for future expansions and experiments. There are GPIO ports available on the Raspberry Pi, the CPU has the capacity to do more work and the Monitor can be programmed with more features. The data processing algorithm is also a first attempt and the raw data can be processed differently in future if desired.</p>
+<p>This section provides useful tips and troubleshooting guidelines and is continuously updated.</p>
+<section id="remotely-logging-in-to-the-teltonika-router-admin-page" class="level3" data-number="17.0.1">
+<h3 data-number="17.0.1" class="anchored" data-anchor-id="remotely-logging-in-to-the-teltonika-router-admin-page"><span class="header-section-number">17.0.1</span> Remotely Logging in to the Teltonika Router Admin Page</h3>
+<p>Since the Pi is on the router’s WiFi, it can reach the router’s LAN IP (usually 192.168.1.1). Use Tailscale’s subnet routing, or just SSH tunnel through the Pi. The router’s admin page can thus be accessed remotely by running the following code in a new terminal window (i.e.&nbsp;not when you’re already connected to a raspberry pi):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-L</span> 8443:192.168.1.1:443 apms@<span class="op">&lt;</span>pi-tailscale-ip<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Replace <code>&lt;pi-tailscale-ip&gt;</code> with the relevant tailscale IP address. The command does not log you into your Teltonika router, it opens an SSH session to your Raspberry Pi (pi@<pi-tailscale-ip>) and sets up a local port forward (8443 on your local machine to 192.168.1.1:443 via the Pi) so you can reach the Teltonika web UI in your browser at https://localhost:8443.</pi-tailscale-ip></p>
+<p>You should close that SSH session when you are finished so you do not leave an unnecessary tunnel open to your Pi and router.</p>
+<p>Then open https://localhost:8443 in your browser to get the RUT WebUI. You can also SSH to the router itself the same way by running: <code>-L 2222:192.168.1.1:22</code></p>
+<div class="quarto-figure quarto-figure-center" style="border: 1px solid black;">
+<figure class="figure">
+<p><img src="images/media/16_1_teltonika_login.png" class="img-fluid figure-img" width="600"></p>
+<figcaption><strong>Figure X.</strong> Tailscale login page.</figcaption>
+</figure>
+</div>
+<p>After logging in you will then be able to view the admin page:</p>
+<div class="quarto-figure quarto-figure-center" style="border: 1px solid black;">
+<figure class="figure">
+<p><img src="images/media/16_2_teltonika_admin.png" class="img-fluid figure-img" width="600"></p>
+<figcaption><strong>Figure X.</strong> Tailscale admin page.</figcaption>
+</figure>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -775,6 +844,9 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./17_conclusion.html" class="pagination-link" aria-label="Conclusion">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Conclusion</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
@@ -782,4 +854,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/apmsbirdlife/APMS-Technical-Manual/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/apmsbirdlife/APMS-Technical-Manual/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

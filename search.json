@@ -1031,14 +1031,25 @@
     ]
   },
   {
-    "objectID": "16_conclusion.html",
-    "href": "16_conclusion.html",
-    "title": "17  Conclusion",
+    "objectID": "16_troubleshooting.html",
+    "href": "16_troubleshooting.html",
+    "title": "17  Troubleshooting and Tips",
+    "section": "",
+    "text": "This section provides useful tips and troubleshooting guidelines and is continuously updated.\n\n17.0.1 Remotely Logging in to the Teltonika Router Admin Page\nSince the Pi is on the router’s WiFi, it can reach the router’s LAN IP (usually 192.168.1.1). Use Tailscale’s subnet routing, or just SSH tunnel through the Pi. The router’s admin page can thus be accessed remotely by running the following code in a new terminal window (i.e. not when you’re already connected to a raspberry pi):\nssh -L 8443:192.168.1.1:443 apms@&lt;pi-tailscale-ip&gt;\nReplace &lt;pi-tailscale-ip&gt; with the relevant tailscale IP address. The command does not log you into your Teltonika router, it opens an SSH session to your Raspberry Pi (pi@) and sets up a local port forward (8443 on your local machine to 192.168.1.1:443 via the Pi) so you can reach the Teltonika web UI in your browser at https://localhost:8443.\nYou should close that SSH session when you are finished so you do not leave an unnecessary tunnel open to your Pi and router.\nThen open https://localhost:8443 in your browser to get the RUT WebUI. You can also SSH to the router itself the same way by running: -L 2222:192.168.1.1:22\n\n\n\nFigure X. Tailscale login page.\n\n\nAfter logging in you will then be able to view the admin page:\n\n\n\nFigure X. Tailscale admin page.",
+    "crumbs": [
+      "Deployment & Operation",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Troubleshooting and Tips</span>"
+    ]
+  },
+  {
+    "objectID": "17_conclusion.html",
+    "href": "17_conclusion.html",
+    "title": "18  Conclusion",
     "section": "",
     "text": "The system was built as a platform for future expansions and experiments. There are GPIO ports available on the Raspberry Pi, the CPU has the capacity to do more work and the Monitor can be programmed with more features. The data processing algorithm is also a first attempt and the raw data can be processed differently in future if desired.",
     "crumbs": [
       "Deployment & Operation",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Conclusion</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Conclusion</span>"
     ]
   }
 ]
