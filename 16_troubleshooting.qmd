@@ -2,14 +2,14 @@
 
 This section provides useful tips and troubleshooting guidelines and is continuously updated.
 
-### Remotely Logging in to the Teltonika Router Admin Page
+## Remotely Logging in to the Teltonika Router Admin Page
 
 Since the Pi is on the router's WiFi, it can reach the router's LAN IP (usually 192.168.1.1). Use Tailscale's subnet routing, or just SSH tunnel through the Pi. The router's admin page can thus be accessed remotely by running the following code in a new terminal window (i.e. not when you're already connected to a raspberry pi):
 
 ```bash
 ssh -L 8443:192.168.1.1:443 apms@<pi-tailscale-ip>
 ```
-Replace  `<pi-tailscale-ip>` with the relevant tailscale IP address. The command does not log you into your Teltonika router, it opens an SSH session to your Raspberry Pi (pi@<pi-tailscale-ip>) and sets up a local port forward (8443 on your local machine to 192.168.1.1:443 via the Pi) so you can reach the Teltonika web UI in your browser at https://localhost:8443.
+Replace  `<pi-tailscale-ip>` with the relevant tailscale IP address. The command does not log you into your Teltonika router, it opens an SSH session to your Raspberry Pi (apms@pi-tailscale-ip) and sets up a local port forward (8443 on your local machine to 192.168.1.1:443 via the Pi) so you can reach the Teltonika web UI in your browser at https://localhost:8443.
 
 You should close that SSH session when you are finished so you do not leave an unnecessary tunnel open to your Pi and router.
 
