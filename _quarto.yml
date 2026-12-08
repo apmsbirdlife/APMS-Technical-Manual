@@ -36,7 +36,8 @@ book:
         - 13_data_processing.qmd
         - 14_maintenance.qmd
         - 15_accuracy.qmd
-        - 16_conclusion.qmd
+        - 16_troubleshooting.qmd
+        - 17_conclusion.qmd
 
 format:
   html:
