@@ -26,13 +26,13 @@ After logging in you will then be able to view the admin page:
 
 Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running:
 
-```
+```bash
 minicom -o -D /dev/serial0 -b 115200
 ```
 
 Then once you are inside the Arduino, make sure that hardware control flow is off and enable local echo to on (press Ctrl A+E). Then, run the following in the minicom session:
 
-```
+```bash
 $L@
 ```
 
