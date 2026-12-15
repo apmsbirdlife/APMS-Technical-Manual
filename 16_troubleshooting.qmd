@@ -2,7 +2,7 @@
 
 This section provides useful tips and troubleshooting guidelines and is continuously updated.
 
-## Remotely Logging in to the Teltonika Router Admin Page
+## Remotely Access the Teltonika Router's Admin Page
 
 Since the Pi is on the router's WiFi, it can reach the router's LAN IP (usually 192.168.1.1). Use Tailscale's subnet routing, or just SSH tunnel through the Pi. This allows you to see everything that you'll usually see on the admin page and allow you to update the firmware, see which machines are connected to the WiFi, etc. The router's admin page can thus be accessed remotely by running the following code in a new terminal window (i.e. not when you're already connected to a raspberry pi):
 
@@ -20,3 +20,54 @@ Then open https://localhost:8443 in your browser to get the RUT WebUI. You can a
 After logging in you will then be able to view the admin page:
 
 ![**Figure X.** Tailscale admin page.](images/media/16_2_teltonika_admin.png){width=600 fig-align="center" style="border: 1px solid black;"}
+
+
+## SIM module commands 
+
+Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. 
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+
+### Diagnostics & Network Status
+
+| Command | Description | Expected Response |
+|:---|:---|:---|
+| `AT` | Test serial connection | `OK` |
+| `ATI` | Display module firmware & hardware version | `SIM800 R14.18` *(varies)* |
+| `AT+CPIN?` | Check SIM card status | `+CPIN: READY` |
+| `AT+CSQ` | Check signal strength (`0–31`; `10+` usable) | `+CSQ: 18,0` |
+| `AT+CREG?` | Check network registration (`1`=home, `5`=roaming) | `+CREG: 0,1` |
+| `AT+COPS?` | Identify connected network operator | `+COPS: 0,0,"Operator"` |
+| `AT+CBC` | Check supply voltage (mV) & battery % | `+CBC: 0,85,4050` |
+
+### USSD Codes
+
+| Command | Description | Expected Response |
+|:---|:---|:---|
+| `AT+CUSD=1,"*136#"` | Send a USSD balance or service code | `+CUSD: 0,"Balance..."` |
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+### SMS Messaging
+
+| Command | Description | Usage Notes |
+|:---|:---|:---|
+| `AT+CMGF=1` | Set SMS to plain text mode (`0` = PDU) | Required after every reboot |
+| `AT+CMGS="+27..."` | Send an SMS to target number | Wait for `>`, type text, end with `Ctrl+Z` (`0x1A`) |
+| `AT+CMGL="ALL"` | List all stored SMS on SIM | Also supports `"REC UNREAD"` or `"REC READ"` |
+| `AT+CMGR=1` | Read a specific stored SMS by index | Replace `1` with message slot index |
+| `AT+CMGD=1,4` | Delete SMS messages from storage | `1,4` deletes all; `1,0` deletes index `1` |
+
+### Reboot & Reset Methods
+
+* **Full Software Reset (`AT+CFUN=1,1`):** Restarts the entire module stack (GSM baseband and SIM interface) and clears unsaved volatile settings. Returns `OK` immediately, followed seconds later by `RDY`, `+CFUN: 1`, and `+CPIN: READY`.
+* **Radio-Only Cycle (`AT+CFUN=0` $\rightarrow$ `AT+CFUN=1`):** Disables and re-enables the RF transceiver and SIM card without rebooting the main processor—useful for forcing fresh network registration without dropping your serial baud rate or session state.
+* **Hardware Reset (`RST` Pin):** If frozen and unresponsive to serial commands, pull the `RST` pin **LOW (`0V`) for at least 100 ms**, then release it back to high/floating.
+
+:::
+
+:::
