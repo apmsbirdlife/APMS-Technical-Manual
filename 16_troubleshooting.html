@@ -395,7 +395,12 @@ window.Quarto = {
 </section>
 <section id="sim-module-commands" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</h2>
-<p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module.</p>
+<p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running:</p>
+<pre><code>minicom -o -D /dev/serial0 -b 115200</code></pre>
+<p>Then once you are inside the Arduino, make sure that hardware control flow is off and enable local echo to on (press Ctrl A+E). Then, run the following in the minicom session:</p>
+<pre><code>$L@</code></pre>
+<p>You should see the following: Entering SIM800L Mode… Connected to SIM800L. Type exit to return to normal Monitor Mode</p>
+<p>Remember to type <code>exit</code> when you are done and don’t just close minicom, otherwise you’ll leave the connection hanging. Below are some of the different commands that you can run in minicom when you’re still connected to the module.</p>
 <section id="diagnostics-network-status" class="level3" data-number="17.2.1">
 <h3 data-number="17.2.1" class="anchored" data-anchor-id="diagnostics-network-status"><span class="header-section-number">17.2.1</span> Diagnostics &amp; Network Status</h3>
 <table class="caption-top table">
