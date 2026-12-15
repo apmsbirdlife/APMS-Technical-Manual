@@ -8,8 +8,10 @@ editor:
 
 ![](images/media/image2.jpeg)
 
-## Authors and Contributors
+## Authors
 Pierre Retief, Philip Faure, BirdLife South Africa
+
+## Description
 
 This manual provides a comprehensive, step-by-step guide to the installation, configuration, and operation of the Automated Penguin Monitoring System (APMS). Developed by BirdLife South Africa, the APMS supports long-term monitoring of African penguin (*Spheniscus demersus*) colonies by tracking individual birds in the wild without the stress of physical handling.
 
