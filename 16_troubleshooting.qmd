@@ -26,9 +26,6 @@ After logging in you will then be able to view the admin page:
 
 Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. 
 
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
 
 ### Diagnostics & Network Status
 
@@ -48,9 +45,6 @@ Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module
 |:---|:---|:---|
 | `AT+CUSD=1,"*136#"` | Send a USSD balance or service code | `+CUSD: 0,"Balance..."` |
 
-:::
-
-::: {.g-col-12 .g-col-md-6}
 
 ### SMS Messaging
 
@@ -67,7 +61,3 @@ Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module
 * **Full Software Reset (`AT+CFUN=1,1`):** Restarts the entire module stack (GSM baseband and SIM interface) and clears unsaved volatile settings. Returns `OK` immediately, followed seconds later by `RDY`, `+CFUN: 1`, and `+CPIN: READY`.
 * **Radio-Only Cycle (`AT+CFUN=0` $\rightarrow$ `AT+CFUN=1`):** Disables and re-enables the RF transceiver and SIM card without rebooting the main processor—useful for forcing fresh network registration without dropping your serial baud rate or session state.
 * **Hardware Reset (`RST` Pin):** If frozen and unresponsive to serial commands, pull the `RST` pin **LOW (`0V`) for at least 100 ms**, then release it back to high/floating.
-
-:::
-
-:::
