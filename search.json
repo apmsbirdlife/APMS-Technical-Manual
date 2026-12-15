@@ -4,7 +4,17 @@
     "href": "index.html",
     "title": "Automated Penguin Monitoring System (APMS)",
     "section": "",
-    "text": "Introduction\nThis manual provides a comprehensive, step-by-step guide to the installation, configuration, and operation of the Automated Penguin Monitoring System (APMS). Developed by BirdLife South Africa, the APMS supports long-term monitoring of African penguin (Spheniscus demersus) colonies by tracking individual birds in the wild without the stress of physical handling.\nUtilizing integrated RFID detection and weighbridge technology, the system automatically records a penguin’s identity and body mass as it passes over the weighbridge This data is transmitted to cloud storage and processed to generate vital foraging trip metrics and body condition indices—critical data points that directly support ecosystem-based fisheries management.\nThe APMS comprises both hardware and software components. This document is structured to guide you through building a complete system from the ground up:",
+    "text": "Introduction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#authors-and-contributors",
+    "href": "index.html#authors-and-contributors",
+    "title": "Automated Penguin Monitoring System (APMS)",
+    "section": "Authors and Contributors",
+    "text": "Authors and Contributors\nPierre Retief, Philip Faure, BirdLife South Africa\nThis manual provides a comprehensive, step-by-step guide to the installation, configuration, and operation of the Automated Penguin Monitoring System (APMS). Developed by BirdLife South Africa, the APMS supports long-term monitoring of African penguin (Spheniscus demersus) colonies by tracking individual birds in the wild without the stress of physical handling.\nUtilizing integrated RFID detection and weighbridge technology, the system automatically records a penguin’s identity and body mass as it passes over the weighbridge This data is transmitted to cloud storage and processed to generate vital foraging trip metrics and body condition indices—critical data points that directly support ecosystem-based fisheries management.\nThe APMS comprises both hardware and software components. This document is structured to guide you through building a complete system from the ground up:\n\nHardware Installation — Setting up physical infrastructure, gates, and sensors.\nSoftware Configuration — Initializing the core system software and network connections.\nData Processing & Visualization — Deploying the data analysis pipelines and custom monitoring dashboard.\nTroubleshooting — A comprehensive diagnostic guide located at the end of the manual to resolve common field issues.",
     "crumbs": [
       "Introduction"
     ]
