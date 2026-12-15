@@ -24,13 +24,13 @@ After logging in you will then be able to view the admin page:
 
 ## SIM module commands 
 
-Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running:
+Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running. First ssh into the raspberry pi, then run the following:
 
 ```bash
 minicom -o -D /dev/serial0 -b 115200
 ```
 
-Then once you are inside the Arduino, make sure that hardware control flow is off and enable local echo to on (press Ctrl A+E). Then, run the following in the minicom session:
+You should now be inside the Arduino. Make sure that hardware control flow is set to off (Ctrl A+O - Serial port setup), and then make sure that Local echo is set to on (press Ctrl A+E). Then, run the following in the minicom session:
 
 ```bash
 $L@
@@ -76,3 +76,213 @@ Remember to type `exit` when you are done and don't just close minicom, otherwis
 * **Full Software Reset (`AT+CFUN=1,1`):** Restarts the entire module stack (GSM baseband and SIM interface) and clears unsaved volatile settings. Returns `OK` immediately, followed seconds later by `RDY`, `+CFUN: 1`, and `+CPIN: READY`.
 * **Radio-Only Cycle (`AT+CFUN=0` $\rightarrow$ `AT+CFUN=1`):** Disables and re-enables the RF transceiver and SIM card without rebooting the main processor—useful for forcing fresh network registration without dropping your serial baud rate or session state.
 * **Hardware Reset (`RST` Pin):** If frozen and unresponsive to serial commands, pull the `RST` pin **LOW (`0V`) for at least 100 ms**, then release it back to high/floating.
+
+
+## SIM module commands
+
+Below are useful commands for troubleshooting the SIM800L EVB 5V module. You need to be logged into the Raspberry Pi over SSH, and then connect over serial to the Arduino Nano Every, which bridges to the module.
+
+### Before you start
+
+::: {.callout-important}
+- **Wait after any Nano reset or upload.** The Nano ignores the Pi for a few minutes while it boots and waits for the GSM module. Wait for the "The APMS Monitor just booted..." SMS, then another 30 seconds.
+- **Close minicom before the hourly status script runs** (and don't run `system_status_check.py` while minicom is open). Two readers on one port split the bytes, and the script reports "No data received from Monitor".
+- **While in SIM800L mode the Nano ignores everything else**, including SMS commands and the Pi's `$R@`, `$S@` and `$Q@`. Always type `exit` when you're done.
+:::
+
+SSH into the Raspberry Pi, then run:
+
+```bash
+minicom -o -D /dev/serial0 -b 115200
+```
+
+The `-o` flag stops minicom sending its modem init string to the Nano. Then set up minicom:
+
+1. Press **Ctrl-A, O**, choose *Serial port setup* and set **Hardware Flow Control** to **No** (and Software Flow Control to **No**).
+2. Press **Ctrl-A, E** to turn **local echo** on.
+
+Now enter direct mode:
+
+```bash
+$L@
+```
+
+You should see:
+
+```
+Entering SIM800L Mode...
+Connected to SIM800L. Type exit to return to normal Monitor Mode
+```
+
+Type `exit` and press Enter when you are done. Don't just close minicom. If you forget, the Nano returns to normal mode on its own after **5 minutes with no typing**. On exit the Nano re-applies its required module settings (text mode, SMS storage, notifications) and saves them, so settings you changed by hand (for example `AT+CMGF=0`) are reset.
+
+To close minicom afterwards press **Ctrl-A, X**.
+
+::: {.callout-note}
+**Typing notes.** Lines are sent to the module when you press Enter and are limited to 63 characters. Ctrl-Z and Esc are passed through for SMS sending. Unsolicited messages from the module (`RING`, `+CMTI: "SM",15`) also appear in the session, which is normal.
+:::
+
+### Nano commands (outside SIM800L mode)
+
+Each command is `$` + letter + `@`, typed at the minicom prompt.
+
+| Command | Description |
+|:---|:---|
+| `$R@` | Print the Arduino status report (voltages, temperature, GSM state) |
+| `$P@` | Show the last Raspberry Pi status the Nano received |
+| `$L@` | Enter SIM800L direct mode |
+| `$G@` | Restart the SIM800L and re-run setup (can take up to 3 minutes) |
+| `$N+27XXXXXXXXX@` | Set the owner mobile number |
+
+SMS commands (only from the stored owner number):
+
+| SMS | Action |
+|:---|:---|
+| `cmd:S` | Status report by SMS |
+| `cmd:G` | Reset the GSM module |
+| `cmd:R` / `cmd:P` | Reboot / power-toggle the Pi |
+| `cmd:U` | Update time from the network |
+| `cmd:X` / `cmd:Y` | Alerts off / on |
+
+### Diagnostics & network status
+
+| Command | Description | Expected response |
+|:---|:---|:---|
+| `AT` | Test serial connection | `OK` |
+| `ATI` | Module firmware & hardware version | `SIM800 R14.18` *(varies)* |
+| `AT+CGMR` | Firmware revision | `Revision:1418B05SIM800L24` *(varies)* |
+| `AT+CCID` | SIM card ID (confirms the SIM is read) | `89270...` |
+| `AT+CNUM` | Own phone number (many SIMs don't store it) | `+CNUM: ...` |
+| `AT+CPIN?` | SIM card status | `+CPIN: READY` |
+| `AT+CSQ` | Signal strength (see table below) | `+CSQ: 18,0` |
+| `AT+CREG?` | Network registration (see table below) | `+CREG: 0,1` |
+| `AT+COPS?` | Connected network operator | `+COPS: 0,0,"Operator"` |
+| `AT+COPS=?` | Scan for networks (slow, can take 1 to 2 minutes) | List of operators |
+| `AT+CBC` | Module supply voltage | `+CBC: 0,85,4050` |
+| `AT+CCLK?` | Network time (the Nano uses this for its clock) | `+CCLK: "26/12/08,14:25:45+08"` |
+| `AT+CFUN?` | Functionality level (should be `1`) | `+CFUN: 1` |
+| `AT+CSCA?` | SMS service centre number | `+CSCA: "+27..."` |
+
+**`AT+CBC`:** the third number is the supply voltage in mV, and it measures the chip's own supply (about 4 V on this board). The SIM800L needs 3.4 to 4.4 V and resets below that, especially during transmit bursts. The battery percentage is meaningless without a battery.
+
+**`AT+CSQ` values:**
+
+| Value | Signal | Meaning |
+|:---|:---|:---|
+| `0` to `9` | −113 to −95 dBm | Poor, SMS may fail |
+| `10` to `14` | −93 to −85 dBm | OK |
+| `15` to `19` | −83 to −75 dBm | Good |
+| `20` to `31` | −73 dBm or better | Excellent |
+| `99` | Unknown | No signal, or the module isn't answering. **The Nano's report also shows 99 if the module doesn't reply**, so test with `AT` first. |
+
+**`AT+CREG?` second number:**
+
+| Value | Meaning |
+|:---|:---|
+| `0` | Not registered, not searching |
+| `1` | Registered, home network |
+| `2` | Searching |
+| `3` | Registration denied |
+| `4` | Unknown |
+| `5` | Registered, roaming |
+
+### USSD codes
+
+| Command | Description | Expected response |
+|:---|:---|:---|
+| `AT+CUSD=1,"*136#"` | Send a USSD balance or service code | `+CUSD: 0,"Balance..."` |
+
+The answer arrives as a separate line a few seconds after the `OK`. If the text is garbled, run `AT+CSCS="GSM"` first.
+
+### SMS messaging
+
+| Command | Description | Usage notes |
+|:---|:---|:---|
+| `AT+CMGF=1` | Set SMS to plain text mode (`0` = PDU) | The Nano sets this on boot and on `exit` |
+| `AT+CPMS?` | SMS storage used / capacity | `+CPMS: "SM",3,50,...` |
+| `AT+CMGS="+27..."` | Send an SMS | Press Enter, wait for `>`, type the text, end with **Ctrl-Z** (**Esc** cancels) |
+| `AT+CMGL="ALL"` | List all stored SMS | Also supports `"REC UNREAD"` or `"REC READ"` |
+| `AT+CMGR=1` | Read a stored SMS by index | Replace `1` with the slot index |
+| `AT+CMGD=1,4` | Delete SMS from storage | `1,4` deletes all; `1,0` deletes index `1` |
+| `AT+CNMI?` | New-message notification mode | `+CNMI: 2,1,0,0,0` is what the Nano needs |
+
+The Nano deletes each SMS after reading it, so stored messages normally only appear if reading failed. A full SIM (`AT+CPMS?` shows used equal to capacity) stops new SMS arriving, so clear it with `AT+CMGD=1,4`.
+
+### Reply-mode and settings recovery
+
+If the module is registered (it rings and receives SMS) but never answers `AT` commands with `OK`, its reply settings were changed. The Nano's sketch waits for the exact text `OK`, so it then reports `GSM registered: no` and `CSQ: 99` and can't send SMS.
+
+| Setting | Effect |
+|:---|:---|
+| `ATE0` / `ATE1` | Command echo off / on |
+| `ATQ1` / `ATQ0` | Result codes (`OK`, `ERROR`) off / on |
+| `ATV0` / `ATV1` | Numeric result codes (`0`) / word result codes (`OK`) |
+
+Replies may be invisible, so send these blind, one line at a time, pausing about a second between lines:
+
+```
+AT&F
+ATE1
+ATQ0
+ATV1
+AT
+AT&W
+```
+
+`AT&F` restores factory defaults and `AT&W` saves the profile. The sketch also sends `ATE1Q0V1` at the start of `sim_setup()`, so this heals itself after a Nano reboot.
+
+::: {.callout-warning}
+Don't send `AT+IPR` (fixed baud rate) or `AT+IFC` (flow control) while troubleshooting. Either one can leave the module deaf to the Nano until it's fully reset.
+:::
+
+### Reboot & reset methods
+
+* **Nano-assisted reset (`$G@` or SMS `cmd:G`):** runs the sketch's recovery routine (restart the module, wait for it, configure it, wait for registration). It prints the registration result when done.
+* **Full software reset (`AT+CFUN=1,1`):** restarts the entire module (baseband and SIM interface) and clears unsaved settings. Returns `OK`, then seconds later `RDY`, `+CFUN: 1` and `+CPIN: READY`. Only works if the module still answers `AT`. The Nano notices `RDY` and re-configures the module itself.
+* **Radio-only cycle (`AT+CFUN=0` then `AT+CFUN=1`):** switches the RF transceiver and SIM off and on without rebooting the module. Useful for forcing a fresh network registration. (`AT+CFUN=4` is flight mode: radio off but the SIM stays powered.)
+* **Hardware reset (`RST` pin):** if the module doesn't answer serial commands, pull `RST` **LOW for at least 105 ms**, then release it. On this hat the Nano's D4 reset line is not fitted yet (`GSM_RESET_FITTED 0`), so the only hardware option is removing power from the hat.
+* **Power cycle the whole hat:** remove both the 5 V and any battery supply for about 30 seconds. This clears states that a software reset can't.
+
+### Troubleshooting by symptom
+
+| Symptom | Likely cause | What to try |
+|:---|:---|:---|
+| `AT` gives no reply at all, but `RING` / `+CMTI` lines show | Reply mode changed (`Q1` / `V0`), or the module can't hear the Nano | Try `AT+CSQ` and look for lone `0` characters or info lines without `OK`. Then run the recovery steps above. |
+| Total silence, nothing in either direction | Module off or not booted, wrong baud rate, or no power | Check the module LED, supply voltage and wiring. |
+| `+CPIN: NOT READY` or `SIM not inserted` | SIM missing or badly seated | Reseat the SIM and power cycle. |
+| `+CREG: 0,2` stays on 2 | Searching for a network | Check the antenna, coverage and whether the SIM has a 2G-capable plan. |
+| `+CREG: 0,3` | Registration denied | The SIM is blocked or not provisioned for this network. |
+| `CSQ` 0 to 9 | Weak signal | Check the antenna connection and placement. |
+| `CSQ` 99 but `AT` answers | No network | See the `AT+CREG?` rows above. |
+| `+CMS ERROR: 304` / `303` | Not in text mode, or wrong parameters | Send `AT+CMGF=1`. |
+| `+CMS ERROR: 500` / `515` | Unknown or busy | Wait, retry, or reset the module. |
+| `+CMS ERROR: 322` | SIM message storage full | `AT+CMGD=1,4`. |
+| Module keeps restarting, `UNDER-VOLTAGE WARNING` shown | Weak supply | Check `AT+CBC`, the 5 V supply and the cable. The `GSM under-voltage` count in `$R@` increases. |
+| `GSM registered: no` and `CSQ 99` in `$R@`, but the module is registered | The Nano isn't getting `OK` replies | Reply-mode recovery above. |
+| `$R@` or `$L@` do nothing | Nano still booting, still in direct mode, or something else holds the port | Wait a few minutes, type `exit`, check `sudo fuser -v /dev/serial0`. |
+| Script says "No data received from Monitor" | The port was shared, or the Nano or UART was stuck | Close minicom, then test with a short pyserial script. |
+
+The `+CME ERROR` / `+CMS ERROR` text is readable because the sketch sets `AT+CMEE=2`.
+
+### Handy checks from the Pi (no minicom)
+
+```bash
+# Is anything holding the serial port?
+sudo fuser -v /dev/serial0
+
+# Quick Nano test using pyserial
+python3 - <<'EOF'
+import serial, time
+s = serial.Serial('/dev/serial0', 115200, timeout=1)
+s.reset_input_buffer()
+s.write(b'$R@')
+t = time.time(); buf = b''
+while time.time() - t < 20:
+    buf += s.read(200)
+print(buf.decode('ascii', 'replace'))
+EOF
+
+# Check the UART mapping and pins
+ls -l /dev/serial0 /dev/ttyAMA*
+raspi-gpio get 14,15
+```
