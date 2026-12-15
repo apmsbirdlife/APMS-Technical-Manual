@@ -346,6 +346,18 @@ window.Quarto = {
   <li><a href="#sms-messaging" id="toc-sms-messaging" class="nav-link" data-scroll-target="#sms-messaging"><span class="header-section-number">17.2.3</span> SMS Messaging</a></li>
   <li><a href="#reboot-reset-methods" id="toc-reboot-reset-methods" class="nav-link" data-scroll-target="#reboot-reset-methods"><span class="header-section-number">17.2.4</span> Reboot &amp; Reset Methods</a></li>
   </ul></li>
+  <li><a href="#sim-module-commands-1" id="toc-sim-module-commands-1" class="nav-link" data-scroll-target="#sim-module-commands-1"><span class="header-section-number">17.3</span> SIM module commands</a>
+  <ul class="collapse">
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start"><span class="header-section-number">17.3.1</span> Before you start</a></li>
+  <li><a href="#nano-commands-outside-sim800l-mode" id="toc-nano-commands-outside-sim800l-mode" class="nav-link" data-scroll-target="#nano-commands-outside-sim800l-mode"><span class="header-section-number">17.3.2</span> Nano commands (outside SIM800L mode)</a></li>
+  <li><a href="#diagnostics-network-status-1" id="toc-diagnostics-network-status-1" class="nav-link" data-scroll-target="#diagnostics-network-status-1"><span class="header-section-number">17.3.3</span> Diagnostics &amp; network status</a></li>
+  <li><a href="#ussd-codes-1" id="toc-ussd-codes-1" class="nav-link" data-scroll-target="#ussd-codes-1"><span class="header-section-number">17.3.4</span> USSD codes</a></li>
+  <li><a href="#sms-messaging-1" id="toc-sms-messaging-1" class="nav-link" data-scroll-target="#sms-messaging-1"><span class="header-section-number">17.3.5</span> SMS messaging</a></li>
+  <li><a href="#reply-mode-and-settings-recovery" id="toc-reply-mode-and-settings-recovery" class="nav-link" data-scroll-target="#reply-mode-and-settings-recovery"><span class="header-section-number">17.3.6</span> Reply-mode and settings recovery</a></li>
+  <li><a href="#reboot-reset-methods-1" id="toc-reboot-reset-methods-1" class="nav-link" data-scroll-target="#reboot-reset-methods-1"><span class="header-section-number">17.3.7</span> Reboot &amp; reset methods</a></li>
+  <li><a href="#troubleshooting-by-symptom" id="toc-troubleshooting-by-symptom" class="nav-link" data-scroll-target="#troubleshooting-by-symptom"><span class="header-section-number">17.3.8</span> Troubleshooting by symptom</a></li>
+  <li><a href="#handy-checks-from-the-pi-no-minicom" id="toc-handy-checks-from-the-pi-no-minicom" class="nav-link" data-scroll-target="#handy-checks-from-the-pi-no-minicom"><span class="header-section-number">17.3.9</span> Handy checks from the Pi (no minicom)</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/apmsbirdlife/APMS-Technical-Manual/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -395,9 +407,9 @@ window.Quarto = {
 </section>
 <section id="sim-module-commands" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</h2>
-<p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running:</p>
+<p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running. First ssh into the raspberry pi, then run the following:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minicom</span> <span class="at">-o</span> <span class="at">-D</span> /dev/serial0 <span class="at">-b</span> 115200</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then once you are inside the Arduino, make sure that hardware control flow is off and enable local echo to on (press Ctrl A+E). Then, run the following in the minicom session:</p>
+<p>You should now be inside the Arduino. Make sure that hardware control flow is set to off (Ctrl A+O - Serial port setup), and then make sure that Local echo is set to on (press Ctrl A+E). Then, run the following in the minicom session:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$L</span><span class="ex">@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You should see the following: Entering SIM800L Mode… Connected to SIM800L. Type exit to return to normal Monitor Mode</p>
 <p>Remember to type <code>exit</code> when you are done and don’t just close minicom, otherwise you’ll leave the connection hanging. Below are some of the different commands that you can run in minicom when you’re still connected to the module.</p>
@@ -530,6 +542,545 @@ window.Quarto = {
 <li><strong>Radio-Only Cycle (<code>AT+CFUN=0</code> <span class="math inline">\(\rightarrow\)</span> <code>AT+CFUN=1</code>):</strong> Disables and re-enables the RF transceiver and SIM card without rebooting the main processor—useful for forcing fresh network registration without dropping your serial baud rate or session state.</li>
 <li><strong>Hardware Reset (<code>RST</code> Pin):</strong> If frozen and unresponsive to serial commands, pull the <code>RST</code> pin <strong>LOW (<code>0V</code>) for at least 100 ms</strong>, then release it back to high/floating.</li>
 </ul>
+</section>
+</section>
+<section id="sim-module-commands-1" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sim-module-commands-1"><span class="header-section-number">17.3</span> SIM module commands</h2>
+<p>Below are useful commands for troubleshooting the SIM800L EVB 5V module. You need to be logged into the Raspberry Pi over SSH, and then connect over serial to the Arduino Nano Every, which bridges to the module.</p>
+<section id="before-you-start" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="before-you-start"><span class="header-section-number">17.3.1</span> Before you start</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Wait after any Nano reset or upload.</strong> The Nano ignores the Pi for a few minutes while it boots and waits for the GSM module. Wait for the “The APMS Monitor just booted…” SMS, then another 30 seconds.</li>
+<li><strong>Close minicom before the hourly status script runs</strong> (and don’t run <code>system_status_check.py</code> while minicom is open). Two readers on one port split the bytes, and the script reports “No data received from Monitor”.</li>
+<li><strong>While in SIM800L mode the Nano ignores everything else</strong>, including SMS commands and the Pi’s <code>$R@</code>, <code>$S@</code> and <code>$Q@</code>. Always type <code>exit</code> when you’re done.</li>
+</ul>
+</div>
+</div>
+<p>SSH into the Raspberry Pi, then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minicom</span> <span class="at">-o</span> <span class="at">-D</span> /dev/serial0 <span class="at">-b</span> 115200</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>-o</code> flag stops minicom sending its modem init string to the Nano. Then set up minicom:</p>
+<ol type="1">
+<li>Press <strong>Ctrl-A, O</strong>, choose <em>Serial port setup</em> and set <strong>Hardware Flow Control</strong> to <strong>No</strong> (and Software Flow Control to <strong>No</strong>).</li>
+<li>Press <strong>Ctrl-A, E</strong> to turn <strong>local echo</strong> on.</li>
+</ol>
+<p>Now enter direct mode:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$L</span><span class="ex">@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see:</p>
+<pre><code>Entering SIM800L Mode...
+Connected to SIM800L. Type exit to return to normal Monitor Mode</code></pre>
+<p>Type <code>exit</code> and press Enter when you are done. Don’t just close minicom. If you forget, the Nano returns to normal mode on its own after <strong>5 minutes with no typing</strong>. On exit the Nano re-applies its required module settings (text mode, SMS storage, notifications) and saves them, so settings you changed by hand (for example <code>AT+CMGF=0</code>) are reset.</p>
+<p>To close minicom afterwards press <strong>Ctrl-A, X</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Typing notes.</strong> Lines are sent to the module when you press Enter and are limited to 63 characters. Ctrl-Z and Esc are passed through for SMS sending. Unsolicited messages from the module (<code>RING</code>, <code>+CMTI: "SM",15</code>) also appear in the session, which is normal.</p>
+</div>
+</div>
+</section>
+<section id="nano-commands-outside-sim800l-mode" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="nano-commands-outside-sim800l-mode"><span class="header-section-number">17.3.2</span> Nano commands (outside SIM800L mode)</h3>
+<p>Each command is <code>$</code> + letter + <code>@</code>, typed at the minicom prompt.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>$R@</code></td>
+<td style="text-align: left;">Print the Arduino status report (voltages, temperature, GSM state)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>$P@</code></td>
+<td style="text-align: left;">Show the last Raspberry Pi status the Nano received</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>$L@</code></td>
+<td style="text-align: left;">Enter SIM800L direct mode</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>$G@</code></td>
+<td style="text-align: left;">Restart the SIM800L and re-run setup (can take up to 3 minutes)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>$N+27XXXXXXXXX@</code></td>
+<td style="text-align: left;">Set the owner mobile number</td>
+</tr>
+</tbody>
+</table>
+<p>SMS commands (only from the stored owner number):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">SMS</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cmd:S</code></td>
+<td style="text-align: left;">Status report by SMS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cmd:G</code></td>
+<td style="text-align: left;">Reset the GSM module</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cmd:R</code> / <code>cmd:P</code></td>
+<td style="text-align: left;">Reboot / power-toggle the Pi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cmd:U</code></td>
+<td style="text-align: left;">Update time from the network</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cmd:X</code> / <code>cmd:Y</code></td>
+<td style="text-align: left;">Alerts off / on</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="diagnostics-network-status-1" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="diagnostics-network-status-1"><span class="header-section-number">17.3.3</span> Diagnostics &amp; network status</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Expected response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>AT</code></td>
+<td style="text-align: left;">Test serial connection</td>
+<td style="text-align: left;"><code>OK</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ATI</code></td>
+<td style="text-align: left;">Module firmware &amp; hardware version</td>
+<td style="text-align: left;"><code>SIM800 R14.18</code> <em>(varies)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CGMR</code></td>
+<td style="text-align: left;">Firmware revision</td>
+<td style="text-align: left;"><code>Revision:1418B05SIM800L24</code> <em>(varies)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CCID</code></td>
+<td style="text-align: left;">SIM card ID (confirms the SIM is read)</td>
+<td style="text-align: left;"><code>89270...</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CNUM</code></td>
+<td style="text-align: left;">Own phone number (many SIMs don’t store it)</td>
+<td style="text-align: left;"><code>+CNUM: ...</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CPIN?</code></td>
+<td style="text-align: left;">SIM card status</td>
+<td style="text-align: left;"><code>+CPIN: READY</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CSQ</code></td>
+<td style="text-align: left;">Signal strength (see table below)</td>
+<td style="text-align: left;"><code>+CSQ: 18,0</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CREG?</code></td>
+<td style="text-align: left;">Network registration (see table below)</td>
+<td style="text-align: left;"><code>+CREG: 0,1</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+COPS?</code></td>
+<td style="text-align: left;">Connected network operator</td>
+<td style="text-align: left;"><code>+COPS: 0,0,"Operator"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+COPS=?</code></td>
+<td style="text-align: left;">Scan for networks (slow, can take 1 to 2 minutes)</td>
+<td style="text-align: left;">List of operators</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CBC</code></td>
+<td style="text-align: left;">Module supply voltage</td>
+<td style="text-align: left;"><code>+CBC: 0,85,4050</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CCLK?</code></td>
+<td style="text-align: left;">Network time (the Nano uses this for its clock)</td>
+<td style="text-align: left;"><code>+CCLK: "26/12/08,14:25:45+08"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CFUN?</code></td>
+<td style="text-align: left;">Functionality level (should be <code>1</code>)</td>
+<td style="text-align: left;"><code>+CFUN: 1</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CSCA?</code></td>
+<td style="text-align: left;">SMS service centre number</td>
+<td style="text-align: left;"><code>+CSCA: "+27..."</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>AT+CBC</code>:</strong> the third number is the supply voltage in mV, and it measures the chip’s own supply (about 4 V on this board). The SIM800L needs 3.4 to 4.4 V and resets below that, especially during transmit bursts. The battery percentage is meaningless without a battery.</p>
+<p><strong><code>AT+CSQ</code> values:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>0</code> to <code>9</code></td>
+<td style="text-align: left;">−113 to −95 dBm</td>
+<td style="text-align: left;">Poor, SMS may fail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>10</code> to <code>14</code></td>
+<td style="text-align: left;">−93 to −85 dBm</td>
+<td style="text-align: left;">OK</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>15</code> to <code>19</code></td>
+<td style="text-align: left;">−83 to −75 dBm</td>
+<td style="text-align: left;">Good</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>20</code> to <code>31</code></td>
+<td style="text-align: left;">−73 dBm or better</td>
+<td style="text-align: left;">Excellent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>99</code></td>
+<td style="text-align: left;">Unknown</td>
+<td style="text-align: left;">No signal, or the module isn’t answering. <strong>The Nano’s report also shows 99 if the module doesn’t reply</strong>, so test with <code>AT</code> first.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>AT+CREG?</code> second number:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">Not registered, not searching</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">Registered, home network</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>2</code></td>
+<td style="text-align: left;">Searching</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>3</code></td>
+<td style="text-align: left;">Registration denied</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>4</code></td>
+<td style="text-align: left;">Unknown</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>5</code></td>
+<td style="text-align: left;">Registered, roaming</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ussd-codes-1" class="level3" data-number="17.3.4">
+<h3 data-number="17.3.4" class="anchored" data-anchor-id="ussd-codes-1"><span class="header-section-number">17.3.4</span> USSD codes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Expected response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CUSD=1,"*136#"</code></td>
+<td style="text-align: left;">Send a USSD balance or service code</td>
+<td style="text-align: left;"><code>+CUSD: 0,"Balance..."</code></td>
+</tr>
+</tbody>
+</table>
+<p>The answer arrives as a separate line a few seconds after the <code>OK</code>. If the text is garbled, run <code>AT+CSCS="GSM"</code> first.</p>
+</section>
+<section id="sms-messaging-1" class="level3" data-number="17.3.5">
+<h3 data-number="17.3.5" class="anchored" data-anchor-id="sms-messaging-1"><span class="header-section-number">17.3.5</span> SMS messaging</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Usage notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CMGF=1</code></td>
+<td style="text-align: left;">Set SMS to plain text mode (<code>0</code> = PDU)</td>
+<td style="text-align: left;">The Nano sets this on boot and on <code>exit</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CPMS?</code></td>
+<td style="text-align: left;">SMS storage used / capacity</td>
+<td style="text-align: left;"><code>+CPMS: "SM",3,50,...</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CMGS="+27..."</code></td>
+<td style="text-align: left;">Send an SMS</td>
+<td style="text-align: left;">Press Enter, wait for <code>&gt;</code>, type the text, end with <strong>Ctrl-Z</strong> (<strong>Esc</strong> cancels)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CMGL="ALL"</code></td>
+<td style="text-align: left;">List all stored SMS</td>
+<td style="text-align: left;">Also supports <code>"REC UNREAD"</code> or <code>"REC READ"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CMGR=1</code></td>
+<td style="text-align: left;">Read a stored SMS by index</td>
+<td style="text-align: left;">Replace <code>1</code> with the slot index</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AT+CMGD=1,4</code></td>
+<td style="text-align: left;">Delete SMS from storage</td>
+<td style="text-align: left;"><code>1,4</code> deletes all; <code>1,0</code> deletes index <code>1</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AT+CNMI?</code></td>
+<td style="text-align: left;">New-message notification mode</td>
+<td style="text-align: left;"><code>+CNMI: 2,1,0,0,0</code> is what the Nano needs</td>
+</tr>
+</tbody>
+</table>
+<p>The Nano deletes each SMS after reading it, so stored messages normally only appear if reading failed. A full SIM (<code>AT+CPMS?</code> shows used equal to capacity) stops new SMS arriving, so clear it with <code>AT+CMGD=1,4</code>.</p>
+</section>
+<section id="reply-mode-and-settings-recovery" class="level3" data-number="17.3.6">
+<h3 data-number="17.3.6" class="anchored" data-anchor-id="reply-mode-and-settings-recovery"><span class="header-section-number">17.3.6</span> Reply-mode and settings recovery</h3>
+<p>If the module is registered (it rings and receives SMS) but never answers <code>AT</code> commands with <code>OK</code>, its reply settings were changed. The Nano’s sketch waits for the exact text <code>OK</code>, so it then reports <code>GSM registered: no</code> and <code>CSQ: 99</code> and can’t send SMS.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ATE0</code> / <code>ATE1</code></td>
+<td style="text-align: left;">Command echo off / on</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ATQ1</code> / <code>ATQ0</code></td>
+<td style="text-align: left;">Result codes (<code>OK</code>, <code>ERROR</code>) off / on</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ATV0</code> / <code>ATV1</code></td>
+<td style="text-align: left;">Numeric result codes (<code>0</code>) / word result codes (<code>OK</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Replies may be invisible, so send these blind, one line at a time, pausing about a second between lines:</p>
+<pre><code>AT&amp;F
+ATE1
+ATQ0
+ATV1
+AT
+AT&amp;W</code></pre>
+<p><code>AT&amp;F</code> restores factory defaults and <code>AT&amp;W</code> saves the profile. The sketch also sends <code>ATE1Q0V1</code> at the start of <code>sim_setup()</code>, so this heals itself after a Nano reboot.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Don’t send <code>AT+IPR</code> (fixed baud rate) or <code>AT+IFC</code> (flow control) while troubleshooting. Either one can leave the module deaf to the Nano until it’s fully reset.</p>
+</div>
+</div>
+</section>
+<section id="reboot-reset-methods-1" class="level3" data-number="17.3.7">
+<h3 data-number="17.3.7" class="anchored" data-anchor-id="reboot-reset-methods-1"><span class="header-section-number">17.3.7</span> Reboot &amp; reset methods</h3>
+<ul>
+<li><strong>Nano-assisted reset (<code>$G@</code> or SMS <code>cmd:G</code>):</strong> runs the sketch’s recovery routine (restart the module, wait for it, configure it, wait for registration). It prints the registration result when done.</li>
+<li><strong>Full software reset (<code>AT+CFUN=1,1</code>):</strong> restarts the entire module (baseband and SIM interface) and clears unsaved settings. Returns <code>OK</code>, then seconds later <code>RDY</code>, <code>+CFUN: 1</code> and <code>+CPIN: READY</code>. Only works if the module still answers <code>AT</code>. The Nano notices <code>RDY</code> and re-configures the module itself.</li>
+<li><strong>Radio-only cycle (<code>AT+CFUN=0</code> then <code>AT+CFUN=1</code>):</strong> switches the RF transceiver and SIM off and on without rebooting the module. Useful for forcing a fresh network registration. (<code>AT+CFUN=4</code> is flight mode: radio off but the SIM stays powered.)</li>
+<li><strong>Hardware reset (<code>RST</code> pin):</strong> if the module doesn’t answer serial commands, pull <code>RST</code> <strong>LOW for at least 105 ms</strong>, then release it. On this hat the Nano’s D4 reset line is not fitted yet (<code>GSM_RESET_FITTED 0</code>), so the only hardware option is removing power from the hat.</li>
+<li><strong>Power cycle the whole hat:</strong> remove both the 5 V and any battery supply for about 30 seconds. This clears states that a software reset can’t.</li>
+</ul>
+</section>
+<section id="troubleshooting-by-symptom" class="level3" data-number="17.3.8">
+<h3 data-number="17.3.8" class="anchored" data-anchor-id="troubleshooting-by-symptom"><span class="header-section-number">17.3.8</span> Troubleshooting by symptom</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Likely cause</th>
+<th style="text-align: left;">What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>AT</code> gives no reply at all, but <code>RING</code> / <code>+CMTI</code> lines show</td>
+<td style="text-align: left;">Reply mode changed (<code>Q1</code> / <code>V0</code>), or the module can’t hear the Nano</td>
+<td style="text-align: left;">Try <code>AT+CSQ</code> and look for lone <code>0</code> characters or info lines without <code>OK</code>. Then run the recovery steps above.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total silence, nothing in either direction</td>
+<td style="text-align: left;">Module off or not booted, wrong baud rate, or no power</td>
+<td style="text-align: left;">Check the module LED, supply voltage and wiring.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>+CPIN: NOT READY</code> or <code>SIM not inserted</code></td>
+<td style="text-align: left;">SIM missing or badly seated</td>
+<td style="text-align: left;">Reseat the SIM and power cycle.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>+CREG: 0,2</code> stays on 2</td>
+<td style="text-align: left;">Searching for a network</td>
+<td style="text-align: left;">Check the antenna, coverage and whether the SIM has a 2G-capable plan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>+CREG: 0,3</code></td>
+<td style="text-align: left;">Registration denied</td>
+<td style="text-align: left;">The SIM is blocked or not provisioned for this network.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>CSQ</code> 0 to 9</td>
+<td style="text-align: left;">Weak signal</td>
+<td style="text-align: left;">Check the antenna connection and placement.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>CSQ</code> 99 but <code>AT</code> answers</td>
+<td style="text-align: left;">No network</td>
+<td style="text-align: left;">See the <code>AT+CREG?</code> rows above.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>+CMS ERROR: 304</code> / <code>303</code></td>
+<td style="text-align: left;">Not in text mode, or wrong parameters</td>
+<td style="text-align: left;">Send <code>AT+CMGF=1</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>+CMS ERROR: 500</code> / <code>515</code></td>
+<td style="text-align: left;">Unknown or busy</td>
+<td style="text-align: left;">Wait, retry, or reset the module.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>+CMS ERROR: 322</code></td>
+<td style="text-align: left;">SIM message storage full</td>
+<td style="text-align: left;"><code>AT+CMGD=1,4</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Module keeps restarting, <code>UNDER-VOLTAGE WARNING</code> shown</td>
+<td style="text-align: left;">Weak supply</td>
+<td style="text-align: left;">Check <code>AT+CBC</code>, the 5 V supply and the cable. The <code>GSM under-voltage</code> count in <code>$R@</code> increases.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>GSM registered: no</code> and <code>CSQ 99</code> in <code>$R@</code>, but the module is registered</td>
+<td style="text-align: left;">The Nano isn’t getting <code>OK</code> replies</td>
+<td style="text-align: left;">Reply-mode recovery above.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>$R@</code> or <code>$L@</code> do nothing</td>
+<td style="text-align: left;">Nano still booting, still in direct mode, or something else holds the port</td>
+<td style="text-align: left;">Wait a few minutes, type <code>exit</code>, check <code>sudo fuser -v /dev/serial0</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Script says “No data received from Monitor”</td>
+<td style="text-align: left;">The port was shared, or the Nano or UART was stuck</td>
+<td style="text-align: left;">Close minicom, then test with a short pyserial script.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>+CME ERROR</code> / <code>+CMS ERROR</code> text is readable because the sketch sets <code>AT+CMEE=2</code>.</p>
+</section>
+<section id="handy-checks-from-the-pi-no-minicom" class="level3" data-number="17.3.9">
+<h3 data-number="17.3.9" class="anchored" data-anchor-id="handy-checks-from-the-pi-no-minicom"><span class="header-section-number">17.3.9</span> Handy checks from the Pi (no minicom)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Is anything holding the serial port?</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> fuser <span class="at">-v</span> /dev/serial0</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick Nano test using pyserial</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="st">import serial, time</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="st">s = serial.Serial('/dev/serial0', 115200, timeout=1)</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="st">s.reset_input_buffer()</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="st">s.write(b'$R@')</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="st">t = time.time(); buf = b''</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="st">while time.time() - t &lt; 20:</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="st">    buf += s.read(200)</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="st">print(buf.decode('ascii', 'replace'))</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the UART mapping and pins</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> /dev/serial0 /dev/ttyAMA<span class="pp">*</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="ex">raspi-gpio</span> get 14,15</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
