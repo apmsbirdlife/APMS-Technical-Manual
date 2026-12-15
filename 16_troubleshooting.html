@@ -396,9 +396,9 @@ window.Quarto = {
 <section id="sim-module-commands" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</h2>
 <p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module. To run these commands you need to be logged in to the raspberry pi over ssh, and then connect over serial to the Arduino Nano Every by running:</p>
-<pre><code>minicom -o -D /dev/serial0 -b 115200</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minicom</span> <span class="at">-o</span> <span class="at">-D</span> /dev/serial0 <span class="at">-b</span> 115200</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then once you are inside the Arduino, make sure that hardware control flow is off and enable local echo to on (press Ctrl A+E). Then, run the following in the minicom session:</p>
-<pre><code>$L@</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$L</span><span class="ex">@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You should see the following: Entering SIM800L Mode… Connected to SIM800L. Type exit to return to normal Monitor Mode</p>
 <p>Remember to type <code>exit</code> when you are done and don’t just close minicom, otherwise you’ll leave the connection hanging. Below are some of the different commands that you can run in minicom when you’re still connected to the module.</p>
 <section id="diagnostics-network-status" class="level3" data-number="17.2.1">
