@@ -339,7 +339,13 @@ window.Quarto = {
    
   <ul>
   <li><a href="#remotely-access-the-teltonika-routers-admin-page" id="toc-remotely-access-the-teltonika-routers-admin-page" class="nav-link active" data-scroll-target="#remotely-access-the-teltonika-routers-admin-page"><span class="header-section-number">17.1</span> Remotely Access the Teltonika Router’s Admin Page</a></li>
-  <li><a href="#sim-module-commands" id="toc-sim-module-commands" class="nav-link" data-scroll-target="#sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</a></li>
+  <li><a href="#sim-module-commands" id="toc-sim-module-commands" class="nav-link" data-scroll-target="#sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</a>
+  <ul class="collapse">
+  <li><a href="#diagnostics-network-status" id="toc-diagnostics-network-status" class="nav-link" data-scroll-target="#diagnostics-network-status"><span class="header-section-number">17.2.1</span> Diagnostics &amp; Network Status</a></li>
+  <li><a href="#ussd-codes" id="toc-ussd-codes" class="nav-link" data-scroll-target="#ussd-codes"><span class="header-section-number">17.2.2</span> USSD Codes</a></li>
+  <li><a href="#sms-messaging" id="toc-sms-messaging" class="nav-link" data-scroll-target="#sms-messaging"><span class="header-section-number">17.2.3</span> SMS Messaging</a></li>
+  <li><a href="#reboot-reset-methods" id="toc-reboot-reset-methods" class="nav-link" data-scroll-target="#reboot-reset-methods"><span class="header-section-number">17.2.4</span> Reboot &amp; Reset Methods</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/apmsbirdlife/APMS-Technical-Manual/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -390,8 +396,6 @@ window.Quarto = {
 <section id="sim-module-commands" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="sim-module-commands"><span class="header-section-number">17.2</span> SIM module commands</h2>
 <p>Below are some useful commands for troubleshooting the SIM800L EVB 5V sim module.</p>
-<div class="grid">
-<div class="g-col-12 g-col-md-6">
 <section id="diagnostics-network-status" class="level3" data-number="17.2.1">
 <h3 data-number="17.2.1" class="anchored" data-anchor-id="diagnostics-network-status"><span class="header-section-number">17.2.1</span> Diagnostics &amp; Network Status</h3>
 <table class="caption-top table">
@@ -470,8 +474,6 @@ window.Quarto = {
 </tbody>
 </table>
 </section>
-</div>
-<div class="g-col-12 g-col-md-6">
 <section id="sms-messaging" class="level3" data-number="17.2.3">
 <h3 data-number="17.2.3" class="anchored" data-anchor-id="sms-messaging"><span class="header-section-number">17.2.3</span> SMS Messaging</h3>
 <table class="caption-top table">
@@ -523,11 +525,9 @@ window.Quarto = {
 <li><strong>Radio-Only Cycle (<code>AT+CFUN=0</code> <span class="math inline">\(\rightarrow\)</span> <code>AT+CFUN=1</code>):</strong> Disables and re-enables the RF transceiver and SIM card without rebooting the main processor—useful for forcing fresh network registration without dropping your serial baud rate or session state.</li>
 <li><strong>Hardware Reset (<code>RST</code> Pin):</strong> If frozen and unresponsive to serial commands, pull the <code>RST</code> pin <strong>LOW (<code>0V</code>) for at least 100 ms</strong>, then release it back to high/floating.</li>
 </ul>
+
+
 </section>
-</div>
-</div>
-
-
 </section>
 
 </main> <!-- /main -->
